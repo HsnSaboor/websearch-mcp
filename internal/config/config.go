@@ -14,7 +14,7 @@ import (
 
 const (
 	AppName        = "websearch-mcp"
-	DefaultEngines = "exa,parallel,keenable,duckduckgo"
+	DefaultEngines = "exa,parallel,tavily,keenable,duckduckgo"
 )
 
 // Config is the fully resolved runtime configuration.

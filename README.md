@@ -104,7 +104,7 @@ Common flags: `--socket PATH`, `--no-daemon`, `--engines LIST`,
 | `parallel` | keyless MCP over HTTP | yes |
 | `keenable` | keyless JSON API | yes |
 | `duckduckgo` | HTML + lite fallback | yes |
-| `tavily` | keyless JSON API | no |
+| `tavily` | keyless JSON API | yes |
 | `bing` | HTML | no |
 | `brave` | HTML | no |
 | `hackernews` | JSON API | no |
@@ -122,7 +122,7 @@ Config file: `$WEBSEARCH_MCP_CONFIG` or `$XDG_CONFIG_HOME/websearch-mcp/config.j
 
 ```json
 {
-  "engines": "exa,parallel,keenable,duckduckgo",
+  "engines": "exa,parallel,tavily,keenable,duckduckgo",
   "defaultLimit": 10,
   "maxLimit": 50,
   "engineTimeout": "6s",

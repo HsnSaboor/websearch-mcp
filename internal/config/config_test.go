@@ -36,7 +36,7 @@ func TestLoadDefaults(t *testing.T) {
 	if cfg.DefaultLimit != 10 || cfg.MaxLimit != 50 {
 		t.Fatalf("limits = %d/%d", cfg.DefaultLimit, cfg.MaxLimit)
 	}
-	if len(cfg.Engines) != 4 || cfg.Engines[0] != "exa" {
+	if len(cfg.Engines) != 5 || cfg.Engines[0] != "exa" || cfg.Engines[2] != "tavily" {
 		t.Fatalf("engines = %v", cfg.Engines)
 	}
 	if cfg.SocketPath == "" || cfg.IdleTimeout != 5*time.Minute {
