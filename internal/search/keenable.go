@@ -53,7 +53,7 @@ func (k *keenable) Search(ctx context.Context, query string, limit int) ([]model
 		return nil, err
 	}
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("keenable: HTTP %d", resp.StatusCode)
+		return nil, fmt.Errorf("keenable: HTTP %d: %s", resp.StatusCode, truncate(clean(string(body)), 200))
 	}
 	var parsed keenableResponse
 	if err := json.Unmarshal(body, &parsed); err != nil {

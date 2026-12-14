@@ -66,6 +66,15 @@ func TestDistribute(t *testing.T) {
 			t.Fatalf("distribute = %v, want %v", got, want)
 		}
 	}
+	// Fewer requested results than engines must still give every engine a
+	// positive limit, because some upstream APIs reject zero.
+	got = distribute(3, 5)
+	want = []int{1, 1, 1, 1, 1}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("distribute(3,5) = %v, want %v", got, want)
+		}
+	}
 }
 
 func TestParseExaText(t *testing.T) {

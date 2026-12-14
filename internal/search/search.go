@@ -173,6 +173,10 @@ func distribute(total, n int) []int {
 	if n <= 0 {
 		return nil
 	}
+	if total < n {
+		// Every engine needs at least one slot: some APIs reject a zero limit.
+		total = n
+	}
 	out := make([]int, n)
 	for i := range out {
 		out[i] = total / n

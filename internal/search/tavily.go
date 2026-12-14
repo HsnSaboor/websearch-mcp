@@ -55,7 +55,7 @@ func (t *tavily) Search(ctx context.Context, query string, limit int) ([]model.S
 		return nil, err
 	}
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("tavily: HTTP %d", resp.StatusCode)
+		return nil, fmt.Errorf("tavily: HTTP %d: %s", resp.StatusCode, truncate(clean(string(body)), 200))
 	}
 	var parsed tavilyResponse
 	if err := json.Unmarshal(body, &parsed); err != nil {
