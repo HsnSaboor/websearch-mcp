@@ -1,0 +1,6 @@
+/bin/
+/dist/
+/.devdocs/
+*.out
+*.test
+coverage.*
