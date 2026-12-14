@@ -59,7 +59,7 @@ func run(ctx context.Context, args []string) error {
 		}
 		cfg = cf.apply(cfg)
 		backend := service.NewBackend(cfg)
-		svc, _ := buildService(cfg, backend)
+		svc := buildService(cfg, backend)
 		server := mcp.New(cfg, svc, backend.Engines())
 		return mcp.ServeStdio(ctx, server)
 
@@ -71,7 +71,7 @@ func run(ctx context.Context, args []string) error {
 		}
 		cfg = cf.apply(cfg)
 		backend := service.NewBackend(cfg)
-		svc, _ := buildService(cfg, backend)
+		svc := buildService(cfg, backend)
 		server := mcp.New(cfg, svc, backend.Engines())
 		fmt.Fprintln(os.Stderr, "websearch-mcp: MCP Streamable HTTP on", *httpAddr)
 		return mcp.ServeHTTP(ctx, server, *httpAddr)
@@ -99,7 +99,7 @@ func run(ctx context.Context, args []string) error {
 		if strings.TrimSpace(query) == "" {
 			return fmt.Errorf("usage: websearch-mcp search [flags] QUERY")
 		}
-		svc, _ := buildService(cfg, service.NewBackend(cfg))
+		svc := buildService(cfg, service.NewBackend(cfg))
 		res, err := svc.Search(ctx, service.SearchParams{Query: query, Limit: *limit, Engines: splitEngines(*cf.engines)})
 		if err != nil {
 			return err
@@ -126,7 +126,7 @@ func run(ctx context.Context, args []string) error {
 		if fs.NArg() != 1 {
 			return fmt.Errorf("usage: websearch-mcp fetch [flags] URL")
 		}
-		svc, _ := buildService(cfg, service.NewBackend(cfg))
+		svc := buildService(cfg, service.NewBackend(cfg))
 		res, err := svc.Fetch(ctx, service.FetchParams{URL: fs.Arg(0), MaxChars: *maxChars, IncludeLinks: *includeLinks, Readability: true})
 		if err != nil {
 			return err
@@ -146,7 +146,7 @@ func run(ctx context.Context, args []string) error {
 			return err
 		}
 		cfg = cf.apply(cfg)
-		svc, _ := buildService(cfg, service.NewBackend(cfg))
+		svc := buildService(cfg, service.NewBackend(cfg))
 		st, err := svc.Stats(ctx)
 		if err != nil {
 			return err
@@ -164,11 +164,10 @@ func run(ctx context.Context, args []string) error {
 			return err
 		}
 		cfg = cf.apply(cfg)
-		_, client := buildService(cfg, service.NewBackend(cfg))
-		if client != nil {
-			return client.Stop(ctx)
+		if cfg.SocketPath == "" {
+			return nil
 		}
-		return nil
+		return daemon.NewClient(cfg, service.NewBackend(cfg)).Stop(ctx)
 
 	default:
 		usage()
@@ -176,14 +175,13 @@ func run(ctx context.Context, args []string) error {
 	}
 }
 
-// buildService returns the MCP-facing service and, when the shared daemon is
-// enabled, the concrete client used by status/stop.
-func buildService(cfg config.Config, backend *service.Backend) (service.Service, *daemon.Client) {
+// buildService returns the MCP-facing service: the shared daemon client when a
+// socket is configured, otherwise the in-process backend.
+func buildService(cfg config.Config, backend *service.Backend) service.Service {
 	if cfg.SocketPath == "" {
-		return backend, nil
+		return backend
 	}
-	client := daemon.NewClient(cfg, backend)
-	return client, client
+	return daemon.NewClient(cfg, backend)
 }
 
 type commonFlags struct {
