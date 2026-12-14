@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"mime"
 	"net/http"
-	"net/url"
 	"strings"
 	"unicode/utf8"
 
@@ -134,8 +133,4 @@ func truncateChars(s string, max int) (string, bool) {
 	}
 	runes := []rune(s)
 	return strings.TrimSpace(string(runes[:max])), true
-}
-
-func hostAllowed(u *url.URL, host string) bool {
-	return strings.EqualFold(u.Hostname(), host)
 }

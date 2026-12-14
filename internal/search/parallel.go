@@ -56,9 +56,7 @@ func parseParallelText(text string, limit int) ([]model.SearchResult, error) {
 			title = r.URL
 		}
 		desc := clean(joinExcerpts(r.Excerpts))
-		if r.PublishDate != "" {
-			desc = clean(desc + " | " + r.PublishDate)
-		}
+		desc = appendMeta(desc, r.PublishDate)
 		out = append(out, model.SearchResult{
 			Title:       title,
 			URL:         r.URL,

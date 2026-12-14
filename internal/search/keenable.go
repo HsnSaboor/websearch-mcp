@@ -72,9 +72,7 @@ func (k *keenable) Search(ctx context.Context, query string, limit int) ([]model
 		if desc == "" {
 			desc = clean(r.Description)
 		}
-		if r.PublishedAt != "" {
-			desc = clean(desc + " | " + r.PublishedAt)
-		}
+		desc = appendMeta(desc, r.PublishedAt)
 		out = append(out, model.SearchResult{
 			Title:       title,
 			URL:         r.URL,

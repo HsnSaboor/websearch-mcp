@@ -224,7 +224,7 @@ func (r *toolRegistry) articleTool(kind, defaultName, description, env string) r
 	return registeredTool{
 		Tool: Tool{
 			Name:        name,
-			Title:       strings.Title(kind) + " Article",
+			Title:       capitalize(kind) + " Article",
 			Description: description,
 			InputSchema: urlSchema("Article URL."),
 			Annotations: map[string]any{"readOnlyHint": true, "openWorldHint": true},
@@ -283,4 +283,11 @@ func envToolName(env, def string) string {
 	default:
 		return v
 	}
+}
+
+func capitalize(s string) string {
+	if s == "" {
+		return s
+	}
+	return strings.ToUpper(s[:1]) + s[1:]
 }

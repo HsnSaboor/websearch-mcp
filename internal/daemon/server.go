@@ -19,7 +19,6 @@ import (
 	"time"
 
 	"github.com/HsnSaboor/websearch-mcp/internal/config"
-	"github.com/HsnSaboor/websearch-mcp/internal/model"
 	"github.com/HsnSaboor/websearch-mcp/internal/service"
 )
 
@@ -53,6 +52,7 @@ func Serve(ctx context.Context, cfg config.Config, svc service.Service) error {
 		return err
 	}
 	writePID(cfg.RuntimeDir, os.Getpid())
+	defer os.Remove(filepath.Join(cfg.RuntimeDir, "daemon.pid"))
 
 	var (
 		mu     sync.Mutex
@@ -236,12 +236,4 @@ func writeResponse(w io.Writer, resp service.Response) {
 
 func writePID(dir string, pid int) {
 	_ = os.WriteFile(filepath.Join(dir, "daemon.pid"), []byte(fmt.Sprint(pid)), 0o600)
-}
-
-// StatsWithDaemon marks stats as coming from the shared daemon.
-func StatsWithDaemon(s model.Stats, socket string, pid int) model.Stats {
-	s.Daemon = true
-	s.Socket = socket
-	s.PID = pid
-	return s
 }

@@ -69,3 +69,17 @@ func truncate(s string, n int) string {
 	}
 	return strings.TrimSpace(s[:n])
 }
+
+// appendMeta joins a snippet and its metadata without leaving a dangling
+// separator when either side is empty.
+func appendMeta(desc, meta string) string {
+	meta = clean(meta)
+	switch {
+	case meta == "":
+		return desc
+	case desc == "":
+		return meta
+	default:
+		return desc + " | " + meta
+	}
+}

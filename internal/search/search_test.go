@@ -95,3 +95,23 @@ More text here.`
 		t.Fatalf("second = %+v", out[1])
 	}
 }
+
+func TestParseParallelText(t *testing.T) {
+	text := `{"results":[{"url":"https://example.com/a","title":"A","publish_date":null,"excerpts":["first","second"]},{"url":"https://example.com/b","title":"","publish_date":"2026-01-02","excerpts":[]}]}`
+	out, err := parseParallelText(text, 8)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(out) != 2 {
+		t.Fatalf("got %d results", len(out))
+	}
+	if out[0].Title != "A" || out[0].Description != "first … second" {
+		t.Fatalf("first = %+v", out[0])
+	}
+	if out[1].Title != "https://example.com/b" || out[1].Description != "2026-01-02" {
+		t.Fatalf("second = %+v", out[1])
+	}
+	if _, err := parseParallelText("not json", 8); err == nil {
+		t.Fatal("expected a decode error")
+	}
+}
